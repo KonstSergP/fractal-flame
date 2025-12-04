@@ -1,0 +1,15 @@
+package academy.configuration;
+
+import lombok.Builder;
+import java.io.File;
+import java.util.List;
+
+@Builder
+public record Config(Size size, int iteration_count, File output_path,
+                     int threads, double seed, List<Function> functions, AffineParams affine_params) {
+
+    public record Size(int width, int height) {}
+    public record Function(String name, double weight) {}
+    public record AffineParams(double a, double b, double c,
+                               double d, double e, double f) {}
+}
