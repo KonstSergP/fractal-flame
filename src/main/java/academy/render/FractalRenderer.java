@@ -13,12 +13,6 @@ public class FractalRenderer {
     private final Config config;
     private final Random random = new Random();
 
-    List<AffineParams> affineTransformations = List.of(
-        new AffineParams(0.5, 0, 0, 0, 0.5, 0),
-        new AffineParams(0.5, 0, 0.5, 0, 0.5, 0),
-        new AffineParams(0.5, 0, 0.25, 0, 0.5, 0.5)
-    );
-
     double xMin = -1.77;
     double xMax = 1.77;
     double yMin = -1;
@@ -37,7 +31,7 @@ public class FractalRenderer {
 
             for (int step = -20; step < 100; step++)
             {
-                AffineParams affine = affineTransformations.get(random.nextInt(affineTransformations.size()));
+                AffineParams affine = config.affineParams().get(random.nextInt(config.affineParams().size()));
 
                 double newX = affine.a()*x + affine.b()*y + affine.c();
                 double newY = affine.d()*x + affine.e()*y + affine.f();

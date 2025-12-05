@@ -62,17 +62,25 @@ public class ConfigLoader {
         return result;
     }
 
-    private static AffineParams parseAffineParams(String input) {
-        String[] pieces = input.split(",");
-        if (pieces.length != 6) {
-            throw new IllegalArgumentException("Invalid entry: " + input);
+    private static List<AffineParams> parseAffineParams(String input) {
+        List<AffineParams> result = new ArrayList<>();
+
+        for (String part : input.split("/")) {
+            String[] pieces = part.split(",");
+
+            if (pieces.length != 6) {
+                throw new IllegalArgumentException("Invalid entry: " + input);
+            }
+
+            double a = parseDouble(pieces[0]);
+            double b = parseDouble(pieces[1]);
+            double c = parseDouble(pieces[2]);
+            double d = parseDouble(pieces[3]);
+            double e = parseDouble(pieces[4]);
+            double f = parseDouble(pieces[5]);
+            result.add(new AffineParams(a, b, c, d, e, f));
         }
-        double a = parseDouble(pieces[0]);
-        double b = parseDouble(pieces[1]);
-        double c = parseDouble(pieces[2]);
-        double d = parseDouble(pieces[3]);
-        double e = parseDouble(pieces[4]);
-        double f = parseDouble(pieces[5]);
-        return new AffineParams(a, b, c, d, e, f);
+
+        return result;
     }
 }

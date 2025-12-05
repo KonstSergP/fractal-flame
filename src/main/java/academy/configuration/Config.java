@@ -6,7 +6,7 @@ import java.util.List;
 
 @Builder
 public record Config(Size size, int iteration_count, File outputPath,
-                     int threads, double seed, List<Function> functions, AffineParams affineParams) {
+                     int threads, double seed, List<Function> functions, List<AffineParams> affineParams) {
 
     public record Size(int width, int height) {}
     public record Function(String name, double weight) {}
