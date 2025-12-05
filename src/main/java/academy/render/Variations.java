@@ -2,19 +2,16 @@ package academy.render;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import lombok.Getter;
 import static academy.configuration.Config.TransformFunction;
 import static java.lang.Math.sin;
 
 public class Variations {
 
-    private final Random random;
     private final List<Variation> functions;
 
 
-    Variations(long seed, List<TransformFunction> variations) {
-        random = new Random(seed);
+    Variations(List<TransformFunction> variations) {
         functions = new ArrayList<>(variations.size());
         for (TransformFunction transformation : variations) {
             functions.add(new Variation(transformation.weight(), mapNameToFunc(transformation.name())));

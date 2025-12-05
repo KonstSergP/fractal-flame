@@ -5,7 +5,7 @@ import java.io.File;
 import java.util.List;
 
 @Builder
-public record Config(Size size, int iteration_count, File outputPath,
+public record Config(Size size, int iterationCount, File outputPath,
                      int threads, long seed, List<TransformFunction> functions, List<AffineParams> affineParams) {
 
     public record Size(int width, int height) {}

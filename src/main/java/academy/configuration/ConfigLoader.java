@@ -39,7 +39,7 @@ public class ConfigLoader {
     private static Config loadCliConfig(CommandLineOptions options) {
         return Config.builder()
                      .size(new Size(options.getWidth(), options.getHeight()))
-                     .iteration_count(options.getIterations())
+                     .iterationCount(options.getIterations())
                      .outputPath(options.getOutput())
                      .threads(options.getThreads())
                      .seed(options.getSeed())
