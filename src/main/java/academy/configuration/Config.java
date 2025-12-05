@@ -6,10 +6,10 @@ import java.util.List;
 
 @Builder
 public record Config(Size size, int iteration_count, File outputPath,
-                     int threads, long seed, List<Function> functions, List<AffineParams> affineParams) {
+                     int threads, long seed, List<TransformFunction> functions, List<AffineParams> affineParams) {
 
     public record Size(int width, int height) {}
-    public record Function(String name, double weight) {}
+    public record TransformFunction(String name, double weight) {}
     public record AffineParams(double a, double b, double c,
                                double d, double e, double f) {}
 }

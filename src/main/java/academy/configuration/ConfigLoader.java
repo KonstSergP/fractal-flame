@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import static academy.configuration.Config.AffineParams;
-import static academy.configuration.Config.Function;
+import static academy.configuration.Config.TransformFunction;
 import static academy.configuration.Config.Size;
 import static java.lang.Double.parseDouble;
 
@@ -47,8 +47,8 @@ public class ConfigLoader {
                      .affineParams(parseAffineParams(options.getAffineParams())).build();
     }
 
-    private static List<Function> parseFunctions(String input) {
-        List<Function> result = new ArrayList<>();
+    private static List<TransformFunction> parseFunctions(String input) {
+        List<TransformFunction> result = new ArrayList<>();
 
         for (String part : input.split(",")) {
             String[] pieces = part.split(":");
@@ -57,7 +57,7 @@ public class ConfigLoader {
             }
             String name = pieces[0];
             double weight = parseDouble(pieces[1]);
-            result.add(new Function(name, weight));
+            result.add(new TransformFunction(name, weight));
         }
         return result;
     }

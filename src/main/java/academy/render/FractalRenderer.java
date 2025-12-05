@@ -12,6 +12,7 @@ public class FractalRenderer {
     private final int width, height;
     private final double xMin, xMax, yMin, yMax;
     private final List<AffineParams> affineParams;
+    private final Variations functions;
 
 
     public FractalRenderer(Config config) {
@@ -24,6 +25,7 @@ public class FractalRenderer {
         yMax = (width > height) ?  1 : (double)  height / width;
         affineParams = config.affineParams();
         random = new Random(config.seed());
+        functions = new Variations(config.seed(), config.functions());
     }
 
 
@@ -32,26 +34,28 @@ public class FractalRenderer {
         FractalImage image = new FractalImage(width, height);
         Pixel[][] pixels = image.getPixels();
 
-        for (int num = 0; num < 100000; num++)
+        for (int num = 0; num < height*width/2; num++)
         {
             double x = random.nextDouble(xMin, xMax);
             double y = random.nextDouble(yMin, yMax);
 
             for (int step = -20; step < 100; step++)
             {
-                AffineParams affine = affineParams.get(random.nextInt(affineParams.size()));
+                var affine = affineParams.get(random.nextInt(affineParams.size()));
 
                 double newX = affine.a()*x + affine.b()*y + affine.c();
                 double newY = affine.d()*x + affine.e()*y + affine.f();
                 x = newX;
                 y = newY;
 
-                if (step >= 0) {
-                    double x1 = x - xMin;
-                    double y1 = y - yMin;
+                var transformed = functions.apply(x, y);
+                x = transformed.getX();
+                y = transformed.getY();
 
-                    int pixelX = (int) (x1 / (xMax - xMin) * width);
-                    int pixelY = (int) (y1 / (yMax - yMin) * height);
+                if (step >= 0) {
+
+                    int pixelX = (int) ((x - xMin) / (xMax - xMin) * width);
+                    int pixelY = (int) ((y - yMin) / (yMax - yMin) * height);
 
                     if (pixelX >= 0 && pixelX < width &&
                         pixelY >= 0 && pixelY < height) {
