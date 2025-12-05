@@ -2,11 +2,11 @@ package academy;
 
 import academy.configuration.CommandLineOptions;
 import academy.render.FractalImage;
-import academy.utils.ImageUtils;
+import academy.render.FractalRenderer;
 import lombok.extern.slf4j.Slf4j;
 import picocli.CommandLine;
-import picocli.CommandLine.Mixin;
 import picocli.CommandLine.Command;
+import picocli.CommandLine.Mixin;
 import static academy.configuration.ConfigLoader.loadConfig;
 import static academy.utils.ImageUtils.save;
 
@@ -27,8 +27,8 @@ public class Application implements Runnable {
         var config = loadConfig(commandLineOptions);
         log.atInfo().addKeyValue("config", config).log("Config content");
 
-        FractalImage image = new FractalImage();
+        FractalImage image = new FractalRenderer(config).render();
 
-        save(image, config.output_path());
+        save(image, config.outputPath());
     }
 }

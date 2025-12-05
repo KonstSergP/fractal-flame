@@ -26,7 +26,9 @@ public class ConfigLoader {
     }
 
     private static Config loadJsonConfig(File configFile) {
-        ObjectReader objectMapper = new ObjectMapper().readerFor(Config.class);
+        ObjectReader objectMapper = new ObjectMapper()
+            .addMixIn(Config.class, ConfigJsonMixin.class)
+            .readerFor(Config.class);
         try {
             return objectMapper.readValue(configFile);
         } catch (IOException e) {
@@ -38,11 +40,11 @@ public class ConfigLoader {
         return Config.builder()
                      .size(new Size(options.getWidth(), options.getHeight()))
                      .iteration_count(options.getIterations())
-                     .output_path(options.getOutput())
+                     .outputPath(options.getOutput())
                      .threads(options.getThreads())
                      .seed(options.getSeed())
                      .functions(parseFunctions(options.getFunctions()))
-                     .affine_params(parseAffineParams(options.getAffineParams())).build();
+                     .affineParams(parseAffineParams(options.getAffineParams())).build();
     }
 
     private static List<Function> parseFunctions(String input) {

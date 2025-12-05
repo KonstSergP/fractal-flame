@@ -1,0 +1,34 @@
+package academy.utils;
+
+import academy.render.FractalImage;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import static academy.render.FractalImage.Pixel;
+
+public class ImageUtils {
+
+    public static void save(FractalImage image, File output) {
+        BufferedImage pngImage = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                Pixel pixel = image.getPixel(x, y);
+
+                int r = (int) pixel.r;
+                int g = (int) pixel.g;
+                int b = (int) pixel.b;
+
+                int color = (r << 16) | (g << 8) | b;
+                pngImage.setRGB(x, y, color);
+            }
+        }
+
+        try {
+            ImageIO.write(pngImage, "png", output);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to save image: ", e);
+        }
+    }
+}

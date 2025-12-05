@@ -38,7 +38,7 @@ public class CommandLineOptions {
         description = "Количество потоков")
     int threads;
 
-    @Option(names = {"-ap", "--affine-params"}, defaultValue = "0,0,0,0,0,0",
+    @Option(names = {"-ap", "--affine-params"}, defaultValue = "0.5,0,0,0,0.5,0",
         description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>")
     String affineParams;
 

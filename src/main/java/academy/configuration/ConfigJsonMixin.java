@@ -1,0 +1,11 @@
+package academy.configuration;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.File;
+import static academy.configuration.Config.AffineParams;
+
+public record ConfigJsonMixin(
+    @JsonProperty("output_path") File outputPath,
+    @JsonProperty("affine_params") AffineParams affineParams
+) {
+}
