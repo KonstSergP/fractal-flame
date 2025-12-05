@@ -1,37 +1,45 @@
 package academy.render;
 
 import academy.configuration.Config;
-import lombok.RequiredArgsConstructor;
 import java.util.List;
 import java.util.Random;
 import static academy.render.FractalImage.Pixel;
 import static academy.configuration.Config.*;
 
-@RequiredArgsConstructor
 public class FractalRenderer {
 
-    private final Config config;
-    private final Random random = new Random();
+    private final Random random;
+    private final int width, height;
+    private final double xMin, xMax, yMin, yMax;
+    private final List<AffineParams> affineParams;
 
-    double xMin = -1.77;
-    double xMax = 1.77;
-    double yMin = -1;
-    double yMax = 1;
+
+    public FractalRenderer(Config config) {
+        Size size = config.size();
+        width = size.width();
+        height = size.height();
+        xMin = (width > height) ? (double) -width / height : -1;
+        xMax = (width > height) ? (double)  width / height :  1;
+        yMin = (width > height) ? -1 : (double) -height / width;
+        yMax = (width > height) ?  1 : (double)  height / width;
+        affineParams = config.affineParams();
+        random = new Random(config.seed());
+    }
 
 
     public FractalImage render() {
 
-        FractalImage image = new FractalImage(config.size().width(), config.size().height());
+        FractalImage image = new FractalImage(width, height);
         Pixel[][] pixels = image.getPixels();
 
         for (int num = 0; num < 100000; num++)
         {
-            double x = random.nextDouble(0, config.size().width());
-            double y = random.nextDouble(0, config.size().height());
+            double x = random.nextDouble(xMin, xMax);
+            double y = random.nextDouble(yMin, yMax);
 
             for (int step = -20; step < 100; step++)
             {
-                AffineParams affine = config.affineParams().get(random.nextInt(config.affineParams().size()));
+                AffineParams affine = affineParams.get(random.nextInt(affineParams.size()));
 
                 double newX = affine.a()*x + affine.b()*y + affine.c();
                 double newY = affine.d()*x + affine.e()*y + affine.f();
@@ -42,11 +50,11 @@ public class FractalRenderer {
                     double x1 = x - xMin;
                     double y1 = y - yMin;
 
-                    int pixelX = (int) (x1 / (xMax - xMin) * config.size().width());
-                    int pixelY = (int) (y1 / (yMax - yMin) * config.size().height());
+                    int pixelX = (int) (x1 / (xMax - xMin) * width);
+                    int pixelY = (int) (y1 / (yMax - yMin) * height);
 
-                    if (pixelX >= 0 && pixelX < config.size().width() &&
-                        pixelY >= 0 && pixelY < config.size().height()) {
+                    if (pixelX >= 0 && pixelX < width &&
+                        pixelY >= 0 && pixelY < height) {
 
                         Pixel pixel = pixels[pixelY][pixelX];
 

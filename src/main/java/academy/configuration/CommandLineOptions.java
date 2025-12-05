@@ -22,9 +22,9 @@ public class CommandLineOptions {
         description = "Высота итогового изображения")
     int height;
 
-    @Option(names = {"--seed"}, defaultValue = "5.1234",
+    @Option(names = {"--seed"}, defaultValue = "51234",
         description = "Начальное значение генератора")
-    double seed;
+    long seed;
 
     @Option(names = {"-i", "--iteration-count"}, defaultValue = "2500",
         description = "Количество итераций генерации")
