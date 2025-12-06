@@ -10,7 +10,7 @@ public class FractalImage {
     private final Pixel[][] pixels;
 
     public static class Pixel {
-        public double r, g, b;
+        public double r, g, b, normal;
         public int counter;
     }
 

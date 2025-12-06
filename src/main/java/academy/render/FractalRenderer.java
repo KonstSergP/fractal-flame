@@ -1,16 +1,24 @@
 package academy.render;
 
 import academy.configuration.Config;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.ThreadLocalRandom;
 import static academy.render.FractalImage.Pixel;
 import static academy.configuration.Config.*;
+import static java.lang.Math.log10;
+import static java.lang.Math.pow;
 
 public class FractalRenderer {
 
-    private final Random random;
-    private final int width, height;
+    private final int width, height, threads;
     private final long iterations;
     private final double xMin, xMax, yMin, yMax;
     private final List<AffineTransform> affineParams;
@@ -21,18 +29,18 @@ public class FractalRenderer {
         Size size = config.size();
         width = size.width();
         height = size.height();
-        random = new Random(config.seed());
+        threads = config.threads();
         iterations = config.iterationCount();
         functions = new Variations(config.functions());
         xMin = (width > height) ? (double) -width / height : -1;
         xMax = (width > height) ? (double)  width / height :  1;
         yMin = (width > height) ? -1 : (double) -height / width;
         yMax = (width > height) ?  1 : (double)  height / width;
-
-        affineParams = getAffineTransforms(config.affineParams());
+        affineParams = getAffineTransforms(config.affineParams(), config.seed());
     }
 
-    private List<AffineTransform> getAffineTransforms(List<AffineParams> affineParams) {
+    private List<AffineTransform> getAffineTransforms(List<AffineParams> affineParams, long seed) {
+        Random random = new Random(seed);
         List<AffineTransform> affineTransforms = new ArrayList<>();
 
         for (AffineParams p : affineParams) {
@@ -46,7 +54,34 @@ public class FractalRenderer {
 
     public FractalImage render() {
 
+        List<Callable<FractalImage>> tasks = new ArrayList<>();
+        for (int i = 0; i < threads; i++) {
+            tasks.add(() -> {
+                FractalImage localImage = new FractalImage(width, height);
+                draw(localImage, iterations/threads);
+                return localImage;
+            });
+        }
+
         FractalImage image = new FractalImage(width, height);
+
+        try (ExecutorService executorService = Executors.newFixedThreadPool(threads)) {
+            List<Future<FractalImage>> futures = executorService.invokeAll(tasks);
+
+            for (Future<FractalImage> future : futures) {
+                merge(image, future.get());
+            }
+        } catch (InterruptedException | ExecutionException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        gammaLog(image);
+
+        return image;
+    }
+
+    void draw(FractalImage image, long iterations) {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
         Pixel[][] pixels = image.getPixels();
 
         double x = random.nextDouble(xMin, xMax);
@@ -88,7 +123,60 @@ public class FractalRenderer {
                 }
             }
         }
+    }
 
-        return image;
+    private void gammaLog(FractalImage image) {
+        Pixel[][] pixels = image.getPixels();
+        double max = 0.0;
+        double gamma = 0.4;
+
+        for (int row = 0; row < height; row++)
+        {
+            for (int col = 0; col < width; col++)
+            {
+                if (pixels[row][col].counter != 0)
+                {
+                    pixels[row][col].normal = (float) log10(pixels[row][col].counter);
+                    if (pixels[row][col].normal > max)
+                        max = pixels[row][col].normal;
+                }
+            }
+        }
+
+        for (int row = 0; row < height; row++)
+        {
+            for (int col = 0; col < width; col++)
+            {
+                pixels[row][col].normal /= max;
+                pixels[row][col].r = (pixels[row][col].r) * pow(pixels[row][col].normal, (1.0 / gamma));
+                pixels[row][col].g = (pixels[row][col].g) * pow(pixels[row][col].normal, (1.0 / gamma));
+                pixels[row][col].b = (pixels[row][col].b) * pow(pixels[row][col].normal, (1.0 / gamma));
+            }
+        }
+    }
+
+    private void merge(FractalImage target, FractalImage source) {
+        Pixel[][] targetPixels = target.getPixels();
+        Pixel[][] sourcePixels = source.getPixels();
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                Pixel p1 = targetPixels[y][x];
+                Pixel p2 = sourcePixels[y][x];
+
+                if (p2.counter == 0) continue;
+
+                if (p1.counter == 0) {
+                    p1.r = p2.r;
+                    p1.g = p2.g;
+                    p1.b = p2.b;
+                } else {
+                    p1.r = (p1.r + p2.r) / 2;
+                    p1.g = (p1.g + p2.g) / 2;
+                    p1.b = (p1.b + p2.b) / 2;
+                }
+                p1.counter += p2.counter;
+            }
+        }
     }
 }

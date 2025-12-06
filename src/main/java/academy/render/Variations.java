@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
 import static academy.configuration.Config.TransformFunction;
+import static java.lang.Math.PI;
+import static java.lang.Math.cos;
+import static java.lang.Math.exp;
 import static java.lang.Math.sin;
+import static java.lang.Math.sqrt;
 
 public class Variations {
 
@@ -31,6 +35,8 @@ public class Variations {
             case "linear" -> new Linear();
             case "sinusoidal" -> new Sinusoidal();
             case "spherical" -> new Spherical();
+            case "exponential" -> new Exponential();
+            case "horseshoe" -> new Horseshoe();
             default -> throw new IllegalArgumentException("Unexpected function: " + name);
         };
     }
@@ -65,6 +71,24 @@ public class Variations {
             double r = 1.0 / (x * x + y * y);
             p.x += x * r * weight;
             p.y += y * r * weight;
+        }
+    }
+
+    static class Exponential implements Transformation {
+        @Override
+        public void update(double x, double y, double weight, Point p) {
+            double exponent = exp(x-1);
+            p.x += cos(PI * y) * exponent * weight;
+            p.y += sin(PI * y) * exponent * weight;
+        }
+    }
+
+    static class Horseshoe implements Transformation {
+        @Override
+        public void update(double x, double y, double weight, Point p) {
+            double coef = 1.0 / sqrt(x * x + y * y);
+            p.x += (x-y) * (x+y) * coef * weight;
+            p.y += 2 * x * y * coef * weight;
         }
     }
 }
