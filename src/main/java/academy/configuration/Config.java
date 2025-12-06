@@ -6,7 +6,8 @@ import java.util.List;
 
 @Builder
 public record Config(Size size, long iterationCount, File outputPath,
-                     int threads, long seed, List<TransformFunction> functions, List<AffineParams> affineParams) {
+                     int threads, long seed, List<TransformFunction> functions, List<AffineParams> affineParams,
+                     boolean enableGammaCorrection, double gamma) {
 
     public record Size(int width, int height) {}
     public record TransformFunction(String name, double weight) {}

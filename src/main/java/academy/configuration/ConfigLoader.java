@@ -44,7 +44,9 @@ public class ConfigLoader {
                      .threads(options.getThreads())
                      .seed(options.getSeed())
                      .functions(parseFunctions(options.getFunctions()))
-                     .affineParams(parseAffineParams(options.getAffineParams())).build();
+                     .affineParams(parseAffineParams(options.getAffineParams()))
+                     .enableGammaCorrection(options.isEnableGammaCorrection())
+                     .gamma(options.getGamma()).build();
     }
 
     private static List<TransformFunction> parseFunctions(String input) {

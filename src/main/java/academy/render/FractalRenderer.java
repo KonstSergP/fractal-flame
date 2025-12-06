@@ -23,6 +23,8 @@ public class FractalRenderer {
     private final double xMin, xMax, yMin, yMax;
     private final List<AffineTransform> affineParams;
     private final Variations functions;
+    private final boolean enableGamma;
+    private final double gamma;
 
 
     public FractalRenderer(Config config) {
@@ -37,6 +39,8 @@ public class FractalRenderer {
         yMin = (width > height) ? -1 : (double) -height / width;
         yMax = (width > height) ?  1 : (double)  height / width;
         affineParams = getAffineTransforms(config.affineParams(), config.seed());
+        enableGamma = config.enableGammaCorrection();
+        gamma = config.gamma();
     }
 
     private List<AffineTransform> getAffineTransforms(List<AffineParams> affineParams, long seed) {
@@ -75,7 +79,9 @@ public class FractalRenderer {
             Thread.currentThread().interrupt();
         }
 
-        gammaLog(image);
+        if (enableGamma) {
+            gammaLog(image);
+        }
 
         return image;
     }
@@ -128,7 +134,6 @@ public class FractalRenderer {
     private void gammaLog(FractalImage image) {
         Pixel[][] pixels = image.getPixels();
         double max = 0.0;
-        double gamma = 0.4;
 
         for (int row = 0; row < height; row++)
         {
@@ -136,7 +141,7 @@ public class FractalRenderer {
             {
                 if (pixels[row][col].counter != 0)
                 {
-                    pixels[row][col].normal = (float) log10(pixels[row][col].counter);
+                    pixels[row][col].normal = log10(pixels[row][col].counter);
                     if (pixels[row][col].normal > max)
                         max = pixels[row][col].normal;
                 }

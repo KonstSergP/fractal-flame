@@ -14,6 +14,14 @@ public class CommandLineOptions {
     @Option(names = {"-V", "--version"}, versionHelp = true)
     boolean version;
 
+    @Option(names = {"-g", "--gamma-correction"},
+        description = "Использование логарифмической гамма-коррекции")
+    boolean enableGammaCorrection;
+
+    @Option(names = {"--gamma"}, defaultValue = "0.4",
+        description = "Коэффициент гамма-коррекции")
+    double gamma;
+
     @Option(names = {"-w", "--width"}, defaultValue = "1920",
         description = "Ширина итогового изображения")
     int width;
