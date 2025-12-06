@@ -37,6 +37,7 @@ public class Variations {
             case "spherical" -> new Spherical();
             case "exponential" -> new Exponential();
             case "horseshoe" -> new Horseshoe();
+            case "swirl" -> new Swirl();
             default -> throw new IllegalArgumentException("Unexpected function: " + name);
         };
     }
@@ -89,6 +90,15 @@ public class Variations {
             double coef = 1.0 / sqrt(x * x + y * y);
             p.x += (x-y) * (x+y) * coef * weight;
             p.y += 2 * x * y * coef * weight;
+        }
+    }
+
+    static class Swirl implements Transformation {
+        @Override
+        public void update(double x, double y, double weight, Point p) {
+            double r2 = x * x + y * y;
+            p.x += (x * sin(r2) - y * cos(r2)) * weight;
+            p.y += (x * cos(r2) + y * sin(r2)) * weight;
         }
     }
 }
