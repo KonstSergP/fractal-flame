@@ -22,13 +22,13 @@ public class CommandLineOptions {
         description = "Высота итогового изображения")
     int height;
 
-    @Option(names = {"--seed"}, defaultValue = "51234",
+    @Option(names = {"--seed"}, defaultValue = "5",
         description = "Начальное значение генератора")
     long seed;
 
     @Option(names = {"-i", "--iteration-count"}, defaultValue = "2500",
         description = "Количество итераций генерации")
-    int iterations;
+    long iterations;
 
     @Option(names = {"-o", "--output-path"}, defaultValue = "result.png",
         description = "Путь до файла, в который нужно записать изображение в формате PNG")
