@@ -1,11 +1,12 @@
 package academy.utils;
 
+import static academy.render.FractalImage.Pixel;
+
 import academy.render.FractalImage;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-import static academy.render.FractalImage.Pixel;
 
 public class ImageUtils {
 

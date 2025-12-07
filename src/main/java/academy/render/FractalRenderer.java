@@ -1,7 +1,6 @@
 package academy.render;
 
 import academy.configuration.Config;
-import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -11,14 +10,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadLocalRandom;
+import static academy.configuration.Config.AffineParams;
+import static academy.configuration.Config.Size;
 import static academy.render.FractalImage.Pixel;
-import static academy.configuration.Config.*;
+import static academy.render.transformations.Variation.Point;
 import static java.lang.Math.PI;
 import static java.lang.Math.cos;
 import static java.lang.Math.log10;
 import static java.lang.Math.pow;
 import static java.lang.Math.sin;
-import static academy.render.Variations.*;
 
 public class FractalRenderer {
 
@@ -30,6 +30,7 @@ public class FractalRenderer {
     private final boolean enableGamma;
     private final double gamma;
 
+    private static final int NON_DRAWING_ITERATIONS = 20;
 
     public FractalRenderer(Config config) {
         Size size = config.size();
@@ -40,15 +41,15 @@ public class FractalRenderer {
         symmetry = config.symmetryLevel();
         functions = new Variations(config.functions());
         xMin = (width > height) ? (double) -width / height : -1;
-        xMax = (width > height) ? (double)  width / height :  1;
+        xMax = (width > height) ? (double) width / height : 1;
         yMin = (width > height) ? -1 : (double) -height / width;
-        yMax = (width > height) ?  1 : (double)  height / width;
-        affineParams = getAffineTransforms(config.affineParams(), config.seed());
+        yMax = (width > height) ? 1 : (double) height / width;
+        affineParams = setupAffineTransforms(config.affineParams(), config.seed());
         enableGamma = config.enableGammaCorrection();
         gamma = config.gamma();
     }
 
-    private List<AffineTransform> getAffineTransforms(List<AffineParams> affineParams, long seed) {
+    private List<AffineTransform> setupAffineTransforms(List<AffineParams> affineParams, long seed) {
         Random random = new Random(seed);
         List<AffineTransform> affineTransforms = new ArrayList<>();
 
@@ -67,7 +68,7 @@ public class FractalRenderer {
         for (int i = 0; i < threads; i++) {
             tasks.add(() -> {
                 FractalImage localImage = new FractalImage(width, height);
-                draw(localImage, iterations/threads);
+                draw(localImage, iterations / threads);
                 return localImage;
             });
         }
@@ -101,18 +102,19 @@ public class FractalRenderer {
         double sinTheta = sin(2 * PI / symmetry);
         Point transformed = new Point();
 
-        for (long step = -20; step < iterations; step++)
-        {
+        for (long step = -NON_DRAWING_ITERATIONS; step < iterations; step++) {
             var affine = affineParams.get(random.nextInt(affineParams.size()));
 
-            double newX = affine.a()*x + affine.b()*y + affine.c();
-            double newY = affine.d()*x + affine.e()*y + affine.f();
+            double newX = affine.a() * x + affine.b() * y + affine.c();
+            double newY = affine.d() * x + affine.e() * y + affine.f();
             x = newX;
             y = newY;
 
+            transformed.x = 0;
+            transformed.y = 0;
             functions.apply(x, y, transformed);
-            x = transformed.getX();
-            y = transformed.getY();
+            x = transformed.x;
+            y = transformed.y;
 
             if (step < 0) continue;
 
@@ -148,27 +150,23 @@ public class FractalRenderer {
         Pixel[][] pixels = image.getPixels();
         double max = 0.0;
 
-        for (int row = 0; row < height; row++)
-        {
-            for (int col = 0; col < width; col++)
-            {
-                if (pixels[row][col].counter != 0)
-                {
-                    pixels[row][col].normal = log10(pixels[row][col].counter);
-                    if (pixels[row][col].normal > max)
-                        max = pixels[row][col].normal;
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+                Pixel pixel = pixels[row][col];
+                if (pixel.counter != 0) {
+                    pixel.normal = log10(pixel.counter);
+                    if (pixel.normal > max) max = pixel.normal;
                 }
             }
         }
 
-        for (int row = 0; row < height; row++)
-        {
-            for (int col = 0; col < width; col++)
-            {
-                pixels[row][col].normal /= max;
-                pixels[row][col].r = (pixels[row][col].r) * pow(pixels[row][col].normal, (1.0 / gamma));
-                pixels[row][col].g = (pixels[row][col].g) * pow(pixels[row][col].normal, (1.0 / gamma));
-                pixels[row][col].b = (pixels[row][col].b) * pow(pixels[row][col].normal, (1.0 / gamma));
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+                Pixel pixel = pixels[row][col];
+                pixel.normal /= max;
+                pixel.r = pixel.r * pow(pixel.normal, 1.0 / gamma);
+                pixel.g = pixel.g * pow(pixel.normal, 1.0 / gamma);
+                pixel.b = pixel.b * pow(pixel.normal, 1.0 / gamma);
             }
         }
     }
