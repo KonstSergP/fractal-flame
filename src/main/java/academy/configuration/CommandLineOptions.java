@@ -53,7 +53,7 @@ public class CommandLineOptions {
 
     @Option(
             names = {"-i", "--iteration-count"},
-            defaultValue = "2500",
+            defaultValue = "1000000",
             description = "Количество итераций генерации")
     long iterations;
 
