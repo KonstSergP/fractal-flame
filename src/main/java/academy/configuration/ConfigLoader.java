@@ -46,6 +46,7 @@ public class ConfigLoader {
                      .functions(parseFunctions(options.getFunctions()))
                      .affineParams(parseAffineParams(options.getAffineParams()))
                      .enableGammaCorrection(options.isEnableGammaCorrection())
+                     .symmetryLevel(options.getSymmetryLevel())
                      .gamma(options.getGamma()).build();
     }
 

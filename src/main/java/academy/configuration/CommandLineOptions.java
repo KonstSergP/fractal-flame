@@ -14,6 +14,10 @@ public class CommandLineOptions {
     @Option(names = {"-V", "--version"}, versionHelp = true)
     boolean version;
 
+    @Option(names = {"-s", "--symmetry-level"},
+        description = "Количество поворотов точки вокруг центра")
+    int symmetryLevel;
+
     @Option(names = {"-g", "--gamma-correction"},
         description = "Использование логарифмической гамма-коррекции")
     boolean enableGammaCorrection;

@@ -8,6 +8,7 @@ public record ConfigJsonMixin(
     @JsonProperty("output_path") File outputPath,
     @JsonProperty("affine_params") AffineParams affineParams,
     @JsonProperty("iteration_count") long iterationCount,
-    @JsonProperty("gamma_correction") boolean enableGammaCorrection
+    @JsonProperty("gamma_correction") boolean enableGammaCorrection,
+    @JsonProperty("symmetry_level") int symmetryLevel
 ) {
 }

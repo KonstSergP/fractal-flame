@@ -13,12 +13,15 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ThreadLocalRandom;
 import static academy.render.FractalImage.Pixel;
 import static academy.configuration.Config.*;
+import static java.lang.Math.PI;
+import static java.lang.Math.cos;
 import static java.lang.Math.log10;
 import static java.lang.Math.pow;
+import static java.lang.Math.sin;
 
 public class FractalRenderer {
 
-    private final int width, height, threads;
+    private final int width, height, threads, symmetry;
     private final long iterations;
     private final double xMin, xMax, yMin, yMax;
     private final List<AffineTransform> affineParams;
@@ -33,6 +36,7 @@ public class FractalRenderer {
         height = size.height();
         threads = config.threads();
         iterations = config.iterationCount();
+        symmetry = config.symmetryLevel();
         functions = new Variations(config.functions());
         xMin = (width > height) ? (double) -width / height : -1;
         xMax = (width > height) ? (double)  width / height :  1;
@@ -92,6 +96,8 @@ public class FractalRenderer {
 
         double x = random.nextDouble(xMin, xMax);
         double y = random.nextDouble(yMin, yMax);
+        double cosTheta = cos(2 * PI / symmetry);
+        double sinTheta = sin(2 * PI / symmetry);
 
         for (long step = -20; step < iterations; step++)
         {
@@ -106,27 +112,30 @@ public class FractalRenderer {
             x = transformed.getX();
             y = transformed.getY();
 
-            if (step >= 0) {
+            if (step < 0) continue;
 
-                int pixelX = (int) ((x - xMin) / (xMax - xMin) * width);
-                int pixelY = (int) ((y - yMin) / (yMax - yMin) * height);
+            double rotX = x;
+            double rotY = y;
 
-                if (pixelX >= 0 && pixelX < width &&
-                    pixelY >= 0 && pixelY < height) {
+            for (int i = 0; i < symmetry; i++) {
+                int pixelX = (int) ((rotX - xMin) / (xMax - xMin) * width);
+                int pixelY = (int) ((rotY - yMin) / (yMax - yMin) * height);
+                rotX = rotX * cosTheta - rotY * sinTheta;
+                rotY = rotX * sinTheta + rotY * cosTheta;
+                if (pixelX < 0 || pixelX >= width || pixelY < 0 || pixelY >= height) continue;
 
-                    Pixel pixel = pixels[pixelY][pixelX];
+                Pixel pixel = pixels[pixelY][pixelX];
 
-                    if (pixel.counter == 0) {
-                        pixel.r = affine.red();
-                        pixel.g = affine.green();
-                        pixel.b = affine.blue();
-                    } else {
-                        pixel.r = (pixel.r + affine.red()) / 2;
-                        pixel.g = (pixel.g + affine.green()) / 2;
-                        pixel.b = (pixel.b + affine.blue()) / 2;
-                    }
-                    pixel.counter++;
+                if (pixel.counter == 0) {
+                    pixel.r = affine.red();
+                    pixel.g = affine.green();
+                    pixel.b = affine.blue();
+                } else {
+                    pixel.r = (pixel.r + affine.red()) / 2;
+                    pixel.g = (pixel.g + affine.green()) / 2;
+                    pixel.b = (pixel.b + affine.blue()) / 2;
                 }
+                pixel.counter++;
             }
         }
     }
@@ -176,9 +185,9 @@ public class FractalRenderer {
                     p1.g = p2.g;
                     p1.b = p2.b;
                 } else {
-                    p1.r = (p1.r + p2.r) / 2;
-                    p1.g = (p1.g + p2.g) / 2;
-                    p1.b = (p1.b + p2.b) / 2;
+                    p1.r = (p1.r * p1.counter + p2.r * p2.counter) / (p1.counter + p2.counter);
+                    p1.g = (p1.g * p1.counter + p2.g * p2.counter) / (p1.counter + p2.counter);
+                    p1.b = (p1.b * p1.counter + p2.b * p2.counter) / (p1.counter + p2.counter);
                 }
                 p1.counter += p2.counter;
             }
