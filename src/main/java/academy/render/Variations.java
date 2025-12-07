@@ -7,7 +7,6 @@ import static academy.configuration.Config.TransformFunction;
 import static java.lang.Math.PI;
 import static java.lang.Math.atan;
 import static java.lang.Math.cos;
-import static java.lang.Math.exp;
 import static java.lang.Math.sin;
 import static java.lang.Math.sqrt;
 import static java.lang.Math.tan;
@@ -17,19 +16,19 @@ public class Variations {
     private final List<Variation> functions;
 
 
-    Variations(List<TransformFunction> variations) {
+    public Variations(List<TransformFunction> variations) {
         functions = new ArrayList<>(variations.size());
         for (TransformFunction transformation : variations) {
             functions.add(new Variation(transformation.weight(), mapNameToFunc(transformation.name())));
         }
     }
 
-    public Point apply(double x, double y) {
-        Point point = new Point();
+    public void apply(double x, double y, Point point) {
+        point.x = 0;
+        point.y = 0;
         for (Variation variation : functions) {
             variation.function.update(x, y, variation.weight, point);
         }
-        return point;
     }
 
     private Transformation mapNameToFunc(String name) {

@@ -18,6 +18,7 @@ import static java.lang.Math.cos;
 import static java.lang.Math.log10;
 import static java.lang.Math.pow;
 import static java.lang.Math.sin;
+import static academy.render.Variations.*;
 
 public class FractalRenderer {
 
@@ -98,6 +99,7 @@ public class FractalRenderer {
         double y = random.nextDouble(yMin, yMax);
         double cosTheta = cos(2 * PI / symmetry);
         double sinTheta = sin(2 * PI / symmetry);
+        Point transformed = new Point();
 
         for (long step = -20; step < iterations; step++)
         {
@@ -108,7 +110,7 @@ public class FractalRenderer {
             x = newX;
             y = newY;
 
-            var transformed = functions.apply(x, y);
+            functions.apply(x, y, transformed);
             x = transformed.getX();
             y = transformed.getY();
 
