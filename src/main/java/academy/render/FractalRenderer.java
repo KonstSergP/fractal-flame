@@ -120,8 +120,10 @@ public class FractalRenderer {
             for (int i = 0; i < symmetry; i++) {
                 int pixelX = (int) ((rotX - xMin) / (xMax - xMin) * width);
                 int pixelY = (int) ((rotY - yMin) / (yMax - yMin) * height);
-                rotX = rotX * cosTheta - rotY * sinTheta;
-                rotY = rotX * sinTheta + rotY * cosTheta;
+                double newRotX = rotX * cosTheta - rotY * sinTheta;
+                double newRotY = rotX * sinTheta + rotY * cosTheta;
+                rotX = newRotX;
+                rotY = newRotY;
                 if (pixelX < 0 || pixelX >= width || pixelY < 0 || pixelY >= height) continue;
 
                 Pixel pixel = pixels[pixelY][pixelX];
@@ -131,9 +133,9 @@ public class FractalRenderer {
                     pixel.g = affine.green();
                     pixel.b = affine.blue();
                 } else {
-                    pixel.r = (pixel.r + affine.red()) / 2;
-                    pixel.g = (pixel.g + affine.green()) / 2;
-                    pixel.b = (pixel.b + affine.blue()) / 2;
+                    pixel.r = (pixel.r * pixel.counter + affine.red()) / (pixel.counter + 1);
+                    pixel.g = (pixel.g * pixel.counter + affine.green()) / (pixel.counter + 1);
+                    pixel.b = (pixel.b * pixel.counter + affine.blue()) / (pixel.counter + 1);
                 }
                 pixel.counter++;
             }
