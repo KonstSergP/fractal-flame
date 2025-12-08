@@ -27,5 +27,8 @@ public record Config(
         if (symmetryLevel < 1) {
             symmetryLevel = 1;
         }
+        if (enableGammaCorrection && gamma < 0.01) {
+            gamma = 1;
+        }
     }
 }

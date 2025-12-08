@@ -4,6 +4,7 @@ import static academy.configuration.ConfigLoader.loadConfig;
 import static academy.utils.ImageUtils.save;
 
 import academy.configuration.CommandLineOptions;
+import academy.exception.LoggerExceptionHandler;
 import academy.render.FractalImage;
 import academy.render.FractalRenderer;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +20,10 @@ public class Application implements Runnable {
     CommandLineOptions commandLineOptions;
 
     public static void main(String[] args) {
-        int exitCode = new CommandLine(new Application()).execute(args);
+        int exitCode = new CommandLine(new Application())
+            .setParameterExceptionHandler(new LoggerExceptionHandler())
+            .setExecutionExceptionHandler(new LoggerExceptionHandler())
+            .execute(args);
         System.exit(exitCode);
     }
 

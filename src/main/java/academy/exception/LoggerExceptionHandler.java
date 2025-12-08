@@ -1,0 +1,34 @@
+package academy.exception;
+
+import lombok.extern.slf4j.Slf4j;
+import picocli.CommandLine;
+import static picocli.CommandLine.*;
+
+@Slf4j
+public class LoggerExceptionHandler implements IExecutionExceptionHandler, IParameterExceptionHandler {
+
+
+    @Override
+    public int handleExecutionException(Exception e, CommandLine cmd, ParseResult parseResult) {
+        cmd.getErr().println(cmd.getColorScheme().errorText("Error: " + e.getMessage()));
+
+        return (e instanceof IllegalArgumentException)
+            ? cmd.getCommandSpec().exitCodeOnInvalidInput()
+            : cmd.getCommandSpec().exitCodeOnExecutionException();
+    }
+
+    @Override
+    public int handleParseException(ParameterException e, String[] args) {
+        CommandLine cmd = e.getCommandLine();
+
+        cmd.getErr().println(cmd.getColorScheme().errorText(e.getMessage()));
+
+        UnmatchedArgumentException.printSuggestions(e, cmd.getErr());
+        cmd.getErr()
+           .printf(
+               "Try '%s --help' for more information.%n",
+               cmd.getCommandSpec().qualifiedName());
+
+        return cmd.getCommandSpec().exitCodeOnInvalidInput();
+    }
+}

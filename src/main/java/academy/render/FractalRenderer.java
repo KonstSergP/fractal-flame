@@ -83,8 +83,12 @@ public class FractalRenderer {
             for (Future<FractalImage> future : futures) {
                 merge(image, future.get());
             }
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            throw new RuntimeException("Rendering interrupted: ", e);
+        } catch (ExecutionException e) {
+            Throwable cause = e.getCause();
+            throw new RuntimeException("Rendering failed: ", cause);
         }
 
         if (enableGamma) {
@@ -96,7 +100,6 @@ public class FractalRenderer {
 
     void draw(FractalImage image, long iterations) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        Pixel[][] pixels = image.getPixels();
 
         double x = random.nextDouble(xMin, xMax);
         double y = random.nextDouble(yMin, yMax);
@@ -132,7 +135,7 @@ public class FractalRenderer {
                 rotY = newRotY;
                 if (pixelX < 0 || pixelX >= width || pixelY < 0 || pixelY >= height) continue;
 
-                Pixel pixel = pixels[pixelY][pixelX];
+                Pixel pixel = image.getPixel(pixelX, pixelY);
 
                 if (pixel.counter == 0) {
                     pixel.r = affine.red();
@@ -149,12 +152,11 @@ public class FractalRenderer {
     }
 
     private void gammaLog(FractalImage image) {
-        Pixel[][] pixels = image.getPixels();
         double max = 0.0;
 
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
-                Pixel pixel = pixels[row][col];
+                Pixel pixel = image.getPixel(col, row);
                 if (pixel.counter != 0) {
                     pixel.normal = log10(pixel.counter);
                     if (pixel.normal > max) max = pixel.normal;
@@ -164,7 +166,7 @@ public class FractalRenderer {
 
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
-                Pixel pixel = pixels[row][col];
+                Pixel pixel = image.getPixel(col, row);
                 pixel.normal /= max;
                 pixel.r = pixel.r * pow(pixel.normal, 1.0 / gamma);
                 pixel.g = pixel.g * pow(pixel.normal, 1.0 / gamma);
@@ -174,13 +176,10 @@ public class FractalRenderer {
     }
 
     private void merge(FractalImage target, FractalImage source) {
-        Pixel[][] targetPixels = target.getPixels();
-        Pixel[][] sourcePixels = source.getPixels();
-
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                Pixel p1 = targetPixels[y][x];
-                Pixel p2 = sourcePixels[y][x];
+                Pixel p1 = target.getPixel(x, y);
+                Pixel p2 = source.getPixel(x, y);
 
                 if (p2.counter == 0) continue;
 
