@@ -35,20 +35,20 @@ public class FractalRenderer {
     private static final int NON_DRAWING_ITERATIONS = 20;
 
     public FractalRenderer(Config config) {
-        Size size = config.size();
-        width = size.width();
-        height = size.height();
-        threads = config.threads();
-        iterations = config.iterationCount();
-        symmetry = config.symmetryLevel();
-        functions = new Variations(config.functions());
+        Size size = config.getSize();
+        width = size.getWidth();
+        height = size.getHeight();
+        threads = config.getThreads();
+        iterations = config.getIterations();
+        symmetry = config.getSymmetry();
+        functions = new Variations(config.getFunctions());
         xMin = (width > height) ? (double) -width / height : -1;
         xMax = (width > height) ? (double) width / height : 1;
         yMin = (width > height) ? -1 : (double) -height / width;
         yMax = (width > height) ? 1 : (double) height / width;
-        affineParams = setupAffineTransforms(config.affineParams(), config.seed());
-        enableGamma = config.enableGammaCorrection();
-        gamma = config.gamma();
+        affineParams = setupAffineTransforms(config.getAffineParams(), config.getSeed());
+        enableGamma = config.getEnableGammaCorrection();
+        gamma = config.getGamma();
     }
 
     private List<AffineTransform> setupAffineTransforms(List<AffineParams> affineParams, long seed) {

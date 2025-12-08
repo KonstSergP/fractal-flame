@@ -10,7 +10,7 @@ public class LoggerExceptionHandler implements IExecutionExceptionHandler, IPara
 
     @Override
     public int handleExecutionException(Exception e, CommandLine cmd, ParseResult parseResult) {
-        cmd.getErr().println(cmd.getColorScheme().errorText("Error: " + e.getMessage()));
+        cmd.getErr().println(cmd.getColorScheme().errorText(e.getMessage()));
 
         return (e instanceof IllegalArgumentException)
             ? cmd.getCommandSpec().exitCodeOnInvalidInput()
