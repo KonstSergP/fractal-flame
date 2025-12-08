@@ -1,7 +1,5 @@
-package academy.render;
+package academy.render.transformations;
 
-import academy.render.transformations.Variation;
-import academy.render.transformations.VariationFactory;
 import java.util.ArrayList;
 import java.util.List;
 import static academy.configuration.Config.TransformFunction;

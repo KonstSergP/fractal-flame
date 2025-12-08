@@ -1,6 +1,8 @@
 package academy.render;
 
 import academy.configuration.Config;
+import academy.render.transformations.AffineTransform;
+import academy.render.transformations.Variations;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
