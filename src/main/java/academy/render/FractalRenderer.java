@@ -3,6 +3,7 @@ package academy.render;
 import academy.configuration.Config;
 import academy.render.transformations.AffineTransform;
 import academy.render.transformations.Variations;
+import lombok.extern.slf4j.Slf4j;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -22,6 +23,7 @@ import static java.lang.Math.log10;
 import static java.lang.Math.pow;
 import static java.lang.Math.sin;
 
+@Slf4j
 public class FractalRenderer {
 
     private final int width, height, threads, symmetry;
@@ -92,6 +94,7 @@ public class FractalRenderer {
         }
 
         if (enableGamma) {
+            log.info("Применение гамма-коррекции");
             gammaLog(image);
         }
 

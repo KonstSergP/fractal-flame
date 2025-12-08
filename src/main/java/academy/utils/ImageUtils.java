@@ -4,11 +4,13 @@ import static academy.render.FractalImage.Pixel;
 import static java.awt.image.BufferedImage.TYPE_INT_RGB;
 
 import academy.render.FractalImage;
+import lombok.extern.slf4j.Slf4j;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+@Slf4j
 public class ImageUtils {
 
     public static void save(FractalImage image, File output) {
@@ -32,5 +34,6 @@ public class ImageUtils {
         } catch (IOException e) {
             throw new RuntimeException("Failed to save image: ", e);
         }
+        log.info("Изображение успешно сохранено");
     }
 }

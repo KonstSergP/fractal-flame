@@ -7,9 +7,9 @@ import static picocli.CommandLine.*;
 @Slf4j
 public class LoggerExceptionHandler implements IExecutionExceptionHandler, IParameterExceptionHandler {
 
-
     @Override
     public int handleExecutionException(Exception e, CommandLine cmd, ParseResult parseResult) {
+        log.error(e.getMessage());
         cmd.getErr().println(cmd.getColorScheme().errorText(e.getMessage()));
 
         return (e instanceof IllegalArgumentException)
@@ -19,10 +19,10 @@ public class LoggerExceptionHandler implements IExecutionExceptionHandler, IPara
 
     @Override
     public int handleParseException(ParameterException e, String[] args) {
+        log.error(e.getMessage());
+
         CommandLine cmd = e.getCommandLine();
-
         cmd.getErr().println(cmd.getColorScheme().errorText(e.getMessage()));
-
         UnmatchedArgumentException.printSuggestions(e, cmd.getErr());
         cmd.getErr()
            .printf(

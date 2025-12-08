@@ -29,10 +29,11 @@ public class Application implements Runnable {
     @Override
     public void run() {
         var config = loadConfig(commandLineOptions);
-        log.atInfo().addKeyValue("config", config).log("Config content");
+        log.atInfo().addKeyValue("config", config).log("Конфигурация программы: ");
 
         FractalImage image = new FractalRenderer(config).render();
 
+        log.info("Рендеринг завершен, сохранение изображения в файл");
         save(image, config.getOutputPath());
     }
 }
