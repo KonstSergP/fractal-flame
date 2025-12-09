@@ -14,7 +14,7 @@ public class FractalImage {
         public int counter;
     }
 
-    FractalImage(int width, int height) {
+    public FractalImage(int width, int height) {
         this.width = width;
         this.height = height;
         pixels = new Pixel[height][width];
