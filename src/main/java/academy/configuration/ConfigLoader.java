@@ -97,8 +97,8 @@ public class ConfigLoader {
             errors.add("Не заданы параметры аффинных преобразований.");
         }
 
-        if (config.getOutputPath() == null) {
-            errors.add("Путь для сохранения изображения не задан.");
+        if (config.getOutputPath() == null ||  !config.getOutputPath().toString().endsWith(".png")) {
+            errors.add("Некорректный путь для сохранения изображения.");
         }
 
         if (config.getEnableGammaCorrection().equals(TRUE)) {
