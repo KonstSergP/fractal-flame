@@ -1,5 +1,9 @@
 package academy;
 
+import static java.lang.Math.sqrt;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.offset;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import academy.configuration.Config;
 import academy.configuration.Config.AffineParams;
@@ -13,10 +17,6 @@ import java.lang.reflect.Method;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static java.lang.Math.sqrt;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.offset;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FractalRendererTest {
 
@@ -27,12 +27,17 @@ class FractalRendererTest {
     @BeforeEach
     void setUp() {
         Config config = Config.builder()
-                              .size(new Size(100, 100)).iterations(1000L)
-                              .threads(1).seed(1L).symmetry(1).gamma(2.0).enableGammaCorrection(true)
-                              .outputPath(new File("dummy.png"))
-                              .affineParams(List.of(new AffineParams(0.5, 0, 0, 0, 0.5, 0)))
-                              .functions(List.of(new TransformFunction("linear", 1.0)))
-                              .build();
+                .size(new Size(100, 100))
+                .iterations(1000L)
+                .threads(1)
+                .seed(1L)
+                .symmetry(1)
+                .gamma(2.0)
+                .enableGammaCorrection(true)
+                .outputPath(new File("dummy.png"))
+                .affineParams(List.of(new AffineParams(0.5, 0, 0, 0, 0.5, 0)))
+                .functions(List.of(new TransformFunction("linear", 1.0)))
+                .build();
 
         renderer = new FractalRenderer(config);
     }
@@ -112,7 +117,6 @@ class FractalRendererTest {
         Method gammaMethod = FractalRenderer.class.getDeclaredMethod("gammaLog", FractalImage.class);
         gammaMethod.setAccessible(true);
         gammaMethod.invoke(renderer, image);
-
 
         assertThat(lowIntensity.normal).isCloseTo(0.5, offset(EPSILON));
         assertThat(lowIntensity.r).isCloseTo(100 * sqrt(0.5), offset(EPSILON));

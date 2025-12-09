@@ -1,10 +1,11 @@
 package academy.configuration;
 
+import static academy.configuration.Config.TransformFunction;
+import static java.lang.Double.parseDouble;
+
 import java.util.ArrayList;
 import java.util.List;
 import picocli.CommandLine.ITypeConverter;
-import static academy.configuration.Config.TransformFunction;
-import static java.lang.Double.parseDouble;
 
 public class FunctionListConverter implements ITypeConverter<List<TransformFunction>> {
     @Override

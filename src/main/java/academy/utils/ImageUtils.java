@@ -4,11 +4,11 @@ import static academy.render.FractalImage.Pixel;
 import static java.awt.image.BufferedImage.TYPE_INT_RGB;
 
 import academy.render.FractalImage;
-import lombok.extern.slf4j.Slf4j;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class ImageUtils {

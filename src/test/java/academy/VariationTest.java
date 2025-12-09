@@ -1,11 +1,5 @@
 package academy;
 
-import academy.render.transformations.Variation;
-import academy.render.transformations.Variation.Point;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import static academy.configuration.Config.TransformFunction;
 import static academy.render.transformations.VariationFactory.createVariation;
 import static java.lang.Math.cos;
@@ -14,6 +8,13 @@ import static java.lang.Math.sqrt;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.assertj.core.data.Offset.offset;
+
+import academy.render.transformations.Variation;
+import academy.render.transformations.Variation.Point;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class VariationTest {
 
@@ -24,7 +25,6 @@ class VariationTest {
     void setUp() {
         p = new Point();
     }
-
 
     @Test
     void testLinear() {
@@ -37,11 +37,7 @@ class VariationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({
-        "0, 0, 0, 0",
-        "1.570796, 0, 1, 0",
-        "0, 1.570796, 0, 1"
-    })
+    @CsvSource({"0, 0, 0, 0", "1.570796, 0, 1, 0", "0, 1.570796, 0, 1"})
     void testSinusoidal(double inX, double inY, double expectedX, double expectedY) {
         Variation variation = createVariation(new TransformFunction("sinusoidal", 1.0));
 
@@ -187,8 +183,6 @@ class VariationTest {
 
     @Test
     void testUnknownFunction() {
-        assertThatThrownBy(() ->
-            createVariation(new TransformFunction("invalid_name", 1.0))
-        );
+        assertThatThrownBy(() -> createVariation(new TransformFunction("invalid_name", 1.0)));
     }
 }

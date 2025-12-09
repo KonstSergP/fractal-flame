@@ -1,13 +1,15 @@
 package academy.configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
 import static academy.configuration.Config.AffineParams;
 import static academy.configuration.Config.Size;
 import static academy.configuration.Config.TransformFunction;
 import static java.lang.Boolean.TRUE;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.File;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ConfigLoader {
 
@@ -19,28 +21,26 @@ public class ConfigLoader {
     private static final long DEFAULT_SEED = 5;
     private static final double DEFAULT_GAMMA = 2.2;
     private static final boolean DEFAULT_ENABLE_GAMMA = false;
-    private static final File DEFAULT_OUTPUT = new File("result.png");
-    private static final List<TransformFunction> DEFAULT_FUNCTIONS =
-        List.of(new TransformFunction("linear", 1));
+    private static final File DEFAULT_OUTPUT = Path.of("result.png").toFile();
+    private static final List<TransformFunction> DEFAULT_FUNCTIONS = List.of(new TransformFunction("linear", 1));
     private static final List<AffineParams> DEFAULT_AFFINE = List.of(
-        new AffineParams(0.5, 0, 0, 0, 0.5, 0),
-        new AffineParams(0.5, 0, 0.5, 0, 0.5, 0),
-        new AffineParams(0.5, 0, 0.25, 0, 0.5, 0.5));
-
+            new AffineParams(0.5, 0, 0, 0, 0.5, 0),
+            new AffineParams(0.5, 0, 0.5, 0, 0.5, 0),
+            new AffineParams(0.5, 0, 0.25, 0, 0.5, 0.5));
 
     public static Config loadConfig(Config cliParams) {
         Config config = Config.builder()
-                              .size(new Size(DEFAULT_WIDTH, DEFAULT_HEIGHT))
-                              .seed(DEFAULT_SEED)
-                              .iterations(DEFAULT_ITERATIONS)
-                              .threads(DEFAULT_THREADS)
-                              .symmetry(DEFAULT_SYMMETRY)
-                              .outputPath(DEFAULT_OUTPUT)
-                              .enableGammaCorrection(DEFAULT_ENABLE_GAMMA)
-                              .gamma(DEFAULT_GAMMA)
-                              .affineParams(DEFAULT_AFFINE)
-                              .functions(DEFAULT_FUNCTIONS)
-                              .build();
+                .size(new Size(DEFAULT_WIDTH, DEFAULT_HEIGHT))
+                .seed(DEFAULT_SEED)
+                .iterations(DEFAULT_ITERATIONS)
+                .threads(DEFAULT_THREADS)
+                .symmetry(DEFAULT_SYMMETRY)
+                .outputPath(DEFAULT_OUTPUT)
+                .enableGammaCorrection(DEFAULT_ENABLE_GAMMA)
+                .gamma(DEFAULT_GAMMA)
+                .affineParams(DEFAULT_AFFINE)
+                .functions(DEFAULT_FUNCTIONS)
+                .build();
 
         if (cliParams.getConfigPath() != null) {
             try {
@@ -97,14 +97,12 @@ public class ConfigLoader {
             errors.add("Не заданы параметры аффинных преобразований.");
         }
 
-        if (config.getOutputPath() == null ||  !config.getOutputPath().toString().endsWith(".png")) {
+        if (config.getOutputPath() == null || !config.getOutputPath().toString().endsWith(".png")) {
             errors.add("Некорректный путь для сохранения изображения.");
         }
 
-        if (config.getEnableGammaCorrection().equals(TRUE)) {
-            if (config.getGamma() == null || config.getGamma() <= 0) {
-                errors.add("При включенной гамма-коррекции параметр 'gamma' должен быть > 0.");
-            }
+        if (config.getEnableGammaCorrection().equals(TRUE) && (config.getGamma() == null || config.getGamma() <= 0)) {
+            errors.add("При включенной гамма-коррекции параметр 'gamma' должен быть > 0.");
         }
 
         if (config.getSymmetry() != null && config.getSymmetry() < 1) {
@@ -112,8 +110,7 @@ public class ConfigLoader {
         }
 
         if (!errors.isEmpty()) {
-            String message = "Обнаружены ошибки в конфигурации:\n - " +
-                String.join("\n - ", errors);
+            String message = "Обнаружены ошибки в конфигурации:\n - " + String.join("\n - ", errors);
             throw new IllegalArgumentException(message);
         }
     }

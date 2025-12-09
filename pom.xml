@@ -19,8 +19,8 @@
 
         <!-- java and maven versions -->
         <maven.version>3.9.11</maven.version>
-        <java.release>21</java.release>
-        <jdk.version>21</jdk.version>
+        <java.release>24</java.release>
+        <jdk.version>24</jdk.version>
 
         <!-- annotations -->
         <jetbrains-annotations.version>26.0.2</jetbrains-annotations.version>

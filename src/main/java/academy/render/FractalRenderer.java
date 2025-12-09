@@ -1,18 +1,5 @@
 package academy.render;
 
-import academy.configuration.Config;
-import academy.render.transformations.AffineTransform;
-import academy.render.transformations.Variations;
-import lombok.extern.slf4j.Slf4j;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.ThreadLocalRandom;
 import static academy.configuration.Config.AffineParams;
 import static academy.configuration.Config.Size;
 import static academy.render.FractalImage.Pixel;
@@ -22,6 +9,20 @@ import static java.lang.Math.cos;
 import static java.lang.Math.log10;
 import static java.lang.Math.pow;
 import static java.lang.Math.sin;
+
+import academy.configuration.Config;
+import academy.render.transformations.AffineTransform;
+import academy.render.transformations.Variations;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.ThreadLocalRandom;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class FractalRenderer {

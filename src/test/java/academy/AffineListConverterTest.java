@@ -1,11 +1,12 @@
 package academy;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import academy.configuration.AffineListConverter;
 import academy.configuration.Config.AffineParams;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class AffineListConverterTest {
 

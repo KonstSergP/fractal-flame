@@ -1,8 +1,9 @@
 package academy.configuration;
 
+import static academy.configuration.Config.*;
 import static java.lang.Double.parseDouble;
 import static picocli.CommandLine.*;
-import static academy.configuration.Config.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,9 +15,12 @@ public class AffineListConverter implements ITypeConverter<List<AffineParams>> {
             String[] n = group.split(",");
             if (n.length != 6) throw new IllegalArgumentException("Invalid affine: " + group);
             list.add(new AffineParams(
-                parseDouble(n[0]), parseDouble(n[1]), parseDouble(n[2]),
-                parseDouble(n[3]), parseDouble(n[4]), parseDouble(n[5])
-            ));
+                    parseDouble(n[0]),
+                    parseDouble(n[1]),
+                    parseDouble(n[2]),
+                    parseDouble(n[3]),
+                    parseDouble(n[4]),
+                    parseDouble(n[5])));
         }
         return list;
     }

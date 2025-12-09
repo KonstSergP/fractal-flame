@@ -1,10 +1,11 @@
 package academy.render.transformations;
 
-import java.util.ArrayList;
-import java.util.List;
 import static academy.configuration.Config.TransformFunction;
 import static academy.render.transformations.Variation.Point;
 import static academy.render.transformations.VariationFactory.createVariation;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class Variations {
 
@@ -22,6 +23,4 @@ public final class Variations {
             variation.function().update(x, y, variation.weight(), point);
         }
     }
-
-
 }

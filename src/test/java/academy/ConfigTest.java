@@ -1,12 +1,13 @@
 package academy;
 
+import static academy.configuration.ConfigLoader.loadConfig;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import academy.configuration.Config;
 import academy.configuration.Config.Size;
 import java.io.File;
 import org.junit.jupiter.api.Test;
-import static academy.configuration.ConfigLoader.loadConfig;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ConfigTest {
 
@@ -28,9 +29,7 @@ class ConfigTest {
 
     @Test
     void testMergeWithDefaults() {
-        Config cli = Config.builder()
-                           .outputPath(new File("out.png"))
-                           .build();
+        Config cli = Config.builder().outputPath(new File("out.png")).build();
 
         Config loaded = loadConfig(cli);
 
