@@ -22,3 +22,13 @@ dependency-reduced-pom.xml
 ### log files ###
 *.log
 hs_err_pid*
+/примеры/1.png
+/примеры/2.png
+/примеры/3.png
+/примеры/4.png
+/примеры/5.png
+/примеры/6.png
+/примеры/7.png
+/preview.png
+/saved_params.txt
+/test.json
