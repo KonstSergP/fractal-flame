@@ -33,7 +33,7 @@ public class VariationFactory {
             case "ex" -> new Ex();
             case "eyefish" -> new Eyefish();
             case "tangent" -> new Tangent();
-            default -> throw new IllegalArgumentException("Unknown function: " + name);
+            default -> throw new IllegalArgumentException("Неизвестная функция: " + name);
         };
     }
 

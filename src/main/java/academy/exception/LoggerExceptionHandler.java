@@ -10,7 +10,7 @@ public class LoggerExceptionHandler implements IExecutionExceptionHandler, IPara
 
     @Override
     public int handleExecutionException(Exception e, CommandLine cmd, ParseResult parseResult) {
-        log.error("Execution error: {}", e.getMessage());
+        log.error("Ошибка исполнения: {}", e.getMessage());
         cmd.getErr().println(cmd.getColorScheme().errorText(e.getMessage()));
 
         return (e instanceof IllegalArgumentException)
@@ -20,14 +20,14 @@ public class LoggerExceptionHandler implements IExecutionExceptionHandler, IPara
 
     @Override
     public int handleParseException(ParameterException e, String[] args) {
-        log.error("Parse error: {}", e.getMessage());
+        log.error("Ошибка чтения аргументов: {}", e.getMessage());
 
         CommandLine cmd = e.getCommandLine();
         cmd.getErr().println(cmd.getColorScheme().errorText(e.getMessage()));
         UnmatchedArgumentException.printSuggestions(e, cmd.getErr());
         cmd.getErr()
                 .printf(
-                        "Try '%s --help' for more information.%n",
+                        "Используйте '%s --help' для получения дополнительной информации.%n",
                         cmd.getCommandSpec().qualifiedName());
 
         return cmd.getCommandSpec().exitCodeOnInvalidInput();

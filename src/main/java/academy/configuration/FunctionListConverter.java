@@ -13,7 +13,7 @@ public class FunctionListConverter implements ITypeConverter<List<TransformFunct
         List<TransformFunction> list = new ArrayList<>();
         for (String part : value.split(",")) {
             String[] s = part.split(":");
-            if (s.length != 2) throw new IllegalArgumentException("Invalid function params: " + part);
+            if (s.length != 2) throw new IllegalArgumentException("Некорректные параметры функции: " + part);
             list.add(new TransformFunction(s[0], parseDouble(s[1])));
         }
         return list;

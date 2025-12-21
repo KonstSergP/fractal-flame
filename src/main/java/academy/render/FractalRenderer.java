@@ -88,10 +88,10 @@ public class FractalRenderer {
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException("Rendering interrupted: ", e);
+            throw new RuntimeException("Рендеринг был прерван: ", e);
         } catch (ExecutionException e) {
             Throwable cause = e.getCause();
-            throw new RuntimeException("Rendering failed: ", cause);
+            throw new RuntimeException("Ошибка рендеринга: ", cause);
         }
 
         if (enableGamma) {

@@ -32,7 +32,7 @@ public class ImageUtils {
         try {
             ImageIO.write(pngImage, "png", output);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to save image: ", e);
+            throw new RuntimeException("Ошибка при попытке сохранить изображение: ", e);
         }
         log.info("Изображение успешно сохранено");
     }
