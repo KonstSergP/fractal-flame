@@ -3,7 +3,6 @@ package academy.render;
 import static academy.configuration.Config.AffineParams;
 import static academy.configuration.Config.Size;
 import static academy.render.FractalImage.Pixel;
-import static academy.render.transformations.Variation.Point;
 import static java.lang.Math.PI;
 import static java.lang.Math.cos;
 import static java.lang.Math.log10;
@@ -12,6 +11,7 @@ import static java.lang.Math.sin;
 
 import academy.configuration.Config;
 import academy.render.transformations.AffineTransformation;
+import academy.render.transformations.Point;
 import academy.render.transformations.Variations;
 import java.util.ArrayList;
 import java.util.List;

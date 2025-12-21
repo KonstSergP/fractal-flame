@@ -1,8 +1,6 @@
 package academy.render.transformations;
 
 import static academy.configuration.Config.TransformFunction;
-import static academy.render.transformations.Variation.Point;
-import static academy.render.transformations.Variation.Transformation;
 import static java.lang.Math.PI;
 import static java.lang.Math.atan;
 import static java.lang.Math.cos;
