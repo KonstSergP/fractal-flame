@@ -66,21 +66,21 @@ class FractalRendererTest {
         FractalImage source = new FractalImage(100, 100);
 
         Pixel p1 = target.getPixel(0, 0);
-        p1.r = 100;
-        p1.g = 0;
-        p1.b = 0;
+        p1.red = 100;
+        p1.green = 0;
+        p1.blue = 0;
         p1.counter = 10;
 
         Pixel p2 = source.getPixel(0, 0);
-        p2.r = 0;
-        p2.g = 0;
-        p2.b = 200;
+        p2.red = 0;
+        p2.green = 0;
+        p2.blue = 200;
         p2.counter = 30;
 
         Pixel p3 = source.getPixel(1, 1);
-        p3.r = 50;
-        p3.g = 50;
-        p3.b = 50;
+        p3.red = 50;
+        p3.green = 50;
+        p3.blue = 50;
         p3.counter = 5;
 
         Method mergeMethod = FractalRenderer.class.getDeclaredMethod("merge", FractalImage.class, FractalImage.class);
@@ -89,13 +89,13 @@ class FractalRendererTest {
 
         FractalImage.Pixel res1 = target.getPixel(0, 0);
         assertThat(res1.counter).isEqualTo(40);
-        assertThat(res1.r).isCloseTo(25.0, offset(EPSILON));
-        assertThat(res1.g).isCloseTo(0.0, offset(EPSILON));
-        assertThat(res1.b).isCloseTo(150.0, offset(EPSILON));
+        assertThat(res1.red).isCloseTo(25.0, offset(EPSILON));
+        assertThat(res1.green).isCloseTo(0.0, offset(EPSILON));
+        assertThat(res1.blue).isCloseTo(150.0, offset(EPSILON));
 
         FractalImage.Pixel res2 = target.getPixel(1, 1);
         assertThat(res2.counter).isEqualTo(5);
-        assertThat(res2.r).isCloseTo(50.0, offset(EPSILON));
+        assertThat(res2.red).isCloseTo(50.0, offset(EPSILON));
     }
 
     @Test
@@ -103,15 +103,15 @@ class FractalRendererTest {
         FractalImage image = new FractalImage(100, 100);
 
         Pixel lowIntensity = image.getPixel(0, 0);
-        lowIntensity.r = 100;
-        lowIntensity.g = 100;
-        lowIntensity.b = 100;
+        lowIntensity.red = 100;
+        lowIntensity.green = 100;
+        lowIntensity.blue = 100;
         lowIntensity.counter = 100;
 
         Pixel highIntensity = image.getPixel(1, 1);
-        highIntensity.r = 200;
-        highIntensity.g = 200;
-        highIntensity.b = 200;
+        highIntensity.red = 200;
+        highIntensity.green = 200;
+        highIntensity.blue = 200;
         highIntensity.counter = 10000;
 
         Method gammaMethod = FractalRenderer.class.getDeclaredMethod("gammaLog", FractalImage.class);
@@ -119,9 +119,9 @@ class FractalRendererTest {
         gammaMethod.invoke(renderer, image);
 
         assertThat(lowIntensity.normal).isCloseTo(0.5, offset(EPSILON));
-        assertThat(lowIntensity.r).isCloseTo(100 * sqrt(0.5), offset(EPSILON));
+        assertThat(lowIntensity.red).isCloseTo(100 * sqrt(0.5), offset(EPSILON));
 
         assertThat(highIntensity.normal).isCloseTo(1.0, offset(EPSILON));
-        assertThat(highIntensity.r).isCloseTo(200.0, offset(EPSILON));
+        assertThat(highIntensity.red).isCloseTo(200.0, offset(EPSILON));
     }
 }

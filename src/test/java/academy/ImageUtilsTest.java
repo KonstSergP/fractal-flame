@@ -23,9 +23,9 @@ class ImageUtilsTest {
         FractalImage image = new FractalImage(width, height);
 
         Pixel pixel = image.getPixel(5, 5);
-        pixel.r = 255;
-        pixel.g = 0;
-        pixel.b = 0;
+        pixel.red = 255;
+        pixel.green = 0;
+        pixel.blue = 0;
 
         File outputFile = tempDir.resolve("test_output.png").toFile();
 

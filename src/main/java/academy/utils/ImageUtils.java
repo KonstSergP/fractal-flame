@@ -20,9 +20,9 @@ public class ImageUtils {
             for (int x = 0; x < image.getWidth(); x++) {
                 Pixel pixel = image.getPixel(x, y);
 
-                int r = (int) pixel.r;
-                int g = (int) pixel.g;
-                int b = (int) pixel.b;
+                int r = (int) pixel.red;
+                int g = (int) pixel.green;
+                int b = (int) pixel.blue;
 
                 int color = (r << 16) | (g << 8) | b;
                 pngImage.setRGB(x, y, color);

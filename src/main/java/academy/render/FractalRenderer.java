@@ -11,7 +11,7 @@ import static java.lang.Math.pow;
 import static java.lang.Math.sin;
 
 import academy.configuration.Config;
-import academy.render.transformations.AffineTransform;
+import academy.render.transformations.AffineTransformation;
 import academy.render.transformations.Variations;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ public class FractalRenderer {
     private final int width, height, threads, symmetry;
     private final long iterations;
     private final double xMin, xMax, yMin, yMax;
-    private final List<AffineTransform> affineParams;
+    private final List<AffineTransformation> affineTransformations;
     private final Variations functions;
     private final boolean enableGamma;
     private final double gamma;
@@ -49,20 +49,20 @@ public class FractalRenderer {
         xMax = (width > height) ? (double) width / height : 1;
         yMin = (width > height) ? -1 : (double) -height / width;
         yMax = (width > height) ? 1 : (double) height / width;
-        affineParams = setupAffineTransforms(config.getAffineParams(), config.getSeed());
+        affineTransformations = setupAffineTransformations(config.getAffineParams(), config.getSeed());
         enableGamma = config.getEnableGammaCorrection();
         gamma = config.getGamma();
     }
 
-    private List<AffineTransform> setupAffineTransforms(List<AffineParams> affineParams, long seed) {
+    private List<AffineTransformation> setupAffineTransformations(List<AffineParams> affineParams, long seed) {
         Random random = new Random(seed);
-        List<AffineTransform> affineTransforms = new ArrayList<>();
+        List<AffineTransformation> affineTransforms = new ArrayList<>();
 
         for (AffineParams p : affineParams) {
             double r = random.nextDouble(0, 255);
             double g = random.nextDouble(0, 255);
             double b = random.nextDouble(0, 255);
-            affineTransforms.add(new AffineTransform(p.a(), p.b(), p.c(), p.d(), p.e(), p.f(), r, g, b));
+            affineTransforms.add(new AffineTransformation(p.a(), p.b(), p.c(), p.d(), p.e(), p.f(), r, g, b));
         }
         return affineTransforms;
     }
@@ -112,7 +112,7 @@ public class FractalRenderer {
         Point transformed = new Point();
 
         for (long step = -NON_DRAWING_ITERATIONS; step < iterations; step++) {
-            var affine = affineParams.get(random.nextInt(affineParams.size()));
+            var affine = affineTransformations.get(random.nextInt(affineTransformations.size()));
 
             double newX = affine.a() * x + affine.b() * y + affine.c();
             double newY = affine.d() * x + affine.e() * y + affine.f();
@@ -142,13 +142,13 @@ public class FractalRenderer {
                 Pixel pixel = image.getPixel(pixelX, pixelY);
 
                 if (pixel.counter == 0) {
-                    pixel.r = affine.red();
-                    pixel.g = affine.green();
-                    pixel.b = affine.blue();
+                    pixel.red = affine.red();
+                    pixel.green = affine.green();
+                    pixel.blue = affine.blue();
                 } else {
-                    pixel.r = (pixel.r * pixel.counter + affine.red()) / (pixel.counter + 1);
-                    pixel.g = (pixel.g * pixel.counter + affine.green()) / (pixel.counter + 1);
-                    pixel.b = (pixel.b * pixel.counter + affine.blue()) / (pixel.counter + 1);
+                    pixel.red = (pixel.red * pixel.counter + affine.red()) / (pixel.counter + 1);
+                    pixel.green = (pixel.green * pixel.counter + affine.green()) / (pixel.counter + 1);
+                    pixel.blue = (pixel.blue * pixel.counter + affine.blue()) / (pixel.counter + 1);
                 }
                 pixel.counter++;
             }
@@ -172,9 +172,9 @@ public class FractalRenderer {
             for (int col = 0; col < width; col++) {
                 Pixel pixel = image.getPixel(col, row);
                 pixel.normal /= max;
-                pixel.r = pixel.r * pow(pixel.normal, 1.0 / gamma);
-                pixel.g = pixel.g * pow(pixel.normal, 1.0 / gamma);
-                pixel.b = pixel.b * pow(pixel.normal, 1.0 / gamma);
+                pixel.red = pixel.red * pow(pixel.normal, 1.0 / gamma);
+                pixel.green = pixel.green * pow(pixel.normal, 1.0 / gamma);
+                pixel.blue = pixel.blue * pow(pixel.normal, 1.0 / gamma);
             }
         }
     }
@@ -188,13 +188,13 @@ public class FractalRenderer {
                 if (p2.counter == 0) continue;
 
                 if (p1.counter == 0) {
-                    p1.r = p2.r;
-                    p1.g = p2.g;
-                    p1.b = p2.b;
+                    p1.red = p2.red;
+                    p1.green = p2.green;
+                    p1.blue = p2.blue;
                 } else {
-                    p1.r = (p1.r * p1.counter + p2.r * p2.counter) / (p1.counter + p2.counter);
-                    p1.g = (p1.g * p1.counter + p2.g * p2.counter) / (p1.counter + p2.counter);
-                    p1.b = (p1.b * p1.counter + p2.b * p2.counter) / (p1.counter + p2.counter);
+                    p1.red = (p1.red * p1.counter + p2.red * p2.counter) / (p1.counter + p2.counter);
+                    p1.green = (p1.green * p1.counter + p2.green * p2.counter) / (p1.counter + p2.counter);
+                    p1.blue = (p1.blue * p1.counter + p2.blue * p2.counter) / (p1.counter + p2.counter);
                 }
                 p1.counter += p2.counter;
             }
